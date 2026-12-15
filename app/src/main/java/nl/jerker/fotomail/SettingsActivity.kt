@@ -17,7 +17,6 @@ class SettingsActivity : Activity() {
     private lateinit var sender: EditText
     private lateinit var password: EditText
     private lateinit var recipient: EditText
-    private lateinit var prefix: EditText
     private lateinit var keepOriginal: CheckBox
     private lateinit var autoCamera: CheckBox
     private lateinit var directSend: CheckBox
@@ -39,9 +38,9 @@ class SettingsActivity : Activity() {
         // Vaste id's: Android bewaart zo de ingevulde tekst bij draaien van het scherm
         fun field(viewId: Int, value: String, type: Int, hintId: Int?) = col.addRow(EditText(this).apply {
             id = viewId
-            setText(value)
-            inputType = type
             isSingleLine = true
+            inputType = type
+            setText(value)
             setTextColor(pal.text)
             setHintTextColor(pal.hint)
             if (hintId != null) hint = getString(hintId)
@@ -71,8 +70,6 @@ class SettingsActivity : Activity() {
 
         label(R.string.lbl_recipient)
         recipient = field(R.id.field_recipient, s.recipient, email, R.string.hint_recipient)
-        label(R.string.lbl_prefix)
-        prefix = field(R.id.field_prefix, s.subjectPrefix, InputType.TYPE_CLASS_TEXT, null)
 
         keepOriginal = check(R.id.check_original, R.string.cb_original, s.keepOriginal, top = 16)
         autoCamera = check(R.id.check_autocamera, R.string.cb_autocamera, s.autoCamera)
@@ -103,7 +100,6 @@ class SettingsActivity : Activity() {
         s.sender = from
         s.appPassword = password.text.toString()
         s.recipient = to
-        s.subjectPrefix = prefix.text.toString()
         s.keepOriginal = keepOriginal.isChecked
         s.autoCamera = autoCamera.isChecked
         s.directSend = directSend.isChecked
