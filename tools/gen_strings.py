@@ -96,6 +96,9 @@ S = {
 "tips": ("•  Never use your normal Gmail password; it does not work here.\n•  The app password stays on this phone only.\n•  Lost your phone? Remove the app password at myaccount.google.com/apppasswords.\n•  Message \"Sign-in failed\"? Check the Gmail address and create a new app password if needed.\n•  Photos are reduced by default; emails are at most 15 MB.",
          "•  Gebruik nooit je gewone Gmail-wachtwoord; dat werkt hier niet.\n•  Het app-wachtwoord blijft alleen op deze telefoon.\n•  Telefoon kwijt? Verwijder het app-wachtwoord via myaccount.google.com/apppasswords.\n•  Melding \"Inloggen mislukt\"? Controleer het Gmail-adres en maak zo nodig een nieuw app-wachtwoord.\n•  Foto's worden standaard verkleind; mails zijn maximaal 15 MB.",
          "•  Verwenden Sie nie Ihr normales Gmail-Passwort; es funktioniert hier nicht.\n•  Das App-Passwort bleibt nur auf diesem Telefon.\n•  Telefon verloren? Entfernen Sie das App-Passwort unter myaccount.google.com/apppasswords.\n•  Meldung „Anmeldung fehlgeschlagen“? Prüfen Sie die Gmail-Adresse und erstellen Sie bei Bedarf ein neues App-Passwort.\n•  Fotos werden standardmäßig verkleinert; E-Mails sind höchstens 15 MB groß."),
+"frequent_subjects": ("Frequently used","Vaak gebruikt","Häufig verwendet"),
+"chips_hint": ("Tap to use, hold to remove","Tik om te gebruiken, houd vast om te verwijderen","Tippen zum Verwenden, gedrückt halten zum Entfernen"),
+"subject_removed": ("\"%s\" removed from the list","\"%s\" verwijderd uit de lijst","„%s“ aus der Liste entfernt"),
 "to_settings": ("Go to settings","Naar instellingen","Zu den Einstellungen"),
 }
 # plurals: key -> ((en_one,en_other),(nl_one,nl_other),(de_one,de_other))

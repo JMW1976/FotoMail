@@ -76,6 +76,9 @@
     <string name="step5_b">Tik in Instellingen op Testmail versturen. Kijk of de mail aankomt; controleer ook de map Spam of Ongewenste e-mail.</string>
     <string name="good_to_know">Goed om te weten</string>
     <string name="tips">•  Gebruik nooit je gewone Gmail-wachtwoord; dat werkt hier niet.\n•  Het app-wachtwoord blijft alleen op deze telefoon.\n•  Telefoon kwijt? Verwijder het app-wachtwoord via myaccount.google.com/apppasswords.\n•  Melding \"Inloggen mislukt\"? Controleer het Gmail-adres en maak zo nodig een nieuw app-wachtwoord.\n•  Foto\'s worden standaard verkleind; mails zijn maximaal 15 MB.</string>
+    <string name="frequent_subjects">Vaak gebruikt</string>
+    <string name="chips_hint">Tik om te gebruiken, houd vast om te verwijderen</string>
+    <string name="subject_removed">\"%s\" verwijderd uit de lijst</string>
     <string name="to_settings">Naar instellingen</string>
     <plurals name="photos_n">
         <item quantity="one">%d foto</item>

@@ -77,6 +77,9 @@
     <string name="step5_b">In Settings, tap Send test email. Check that the email arrives; also check the Spam or Junk folder.</string>
     <string name="good_to_know">Good to know</string>
     <string name="tips">•  Never use your normal Gmail password; it does not work here.\n•  The app password stays on this phone only.\n•  Lost your phone? Remove the app password at myaccount.google.com/apppasswords.\n•  Message \"Sign-in failed\"? Check the Gmail address and create a new app password if needed.\n•  Photos are reduced by default; emails are at most 15 MB.</string>
+    <string name="frequent_subjects">Frequently used</string>
+    <string name="chips_hint">Tap to use, hold to remove</string>
+    <string name="subject_removed">\"%s\" removed from the list</string>
     <string name="to_settings">Go to settings</string>
     <plurals name="photos_n">
         <item quantity="one">%d photo</item>

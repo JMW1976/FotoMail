@@ -76,6 +76,9 @@
     <string name="step5_b">Tippen Sie in den Einstellungen auf Test-E-Mail senden. Prüfen Sie, ob die E-Mail ankommt; sehen Sie auch im Spam-Ordner nach.</string>
     <string name="good_to_know">Gut zu wissen</string>
     <string name="tips">•  Verwenden Sie nie Ihr normales Gmail-Passwort; es funktioniert hier nicht.\n•  Das App-Passwort bleibt nur auf diesem Telefon.\n•  Telefon verloren? Entfernen Sie das App-Passwort unter myaccount.google.com/apppasswords.\n•  Meldung „Anmeldung fehlgeschlagen“? Prüfen Sie die Gmail-Adresse und erstellen Sie bei Bedarf ein neues App-Passwort.\n•  Fotos werden standardmäßig verkleinert; E-Mails sind höchstens 15 MB groß.</string>
+    <string name="frequent_subjects">Häufig verwendet</string>
+    <string name="chips_hint">Tippen zum Verwenden, gedrückt halten zum Entfernen</string>
+    <string name="subject_removed">„%s“ aus der Liste entfernt</string>
     <string name="to_settings">Zu den Einstellungen</string>
     <plurals name="photos_n">
         <item quantity="one">%d Foto</item>

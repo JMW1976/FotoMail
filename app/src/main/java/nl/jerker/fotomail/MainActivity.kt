@@ -13,11 +13,14 @@ import android.text.format.DateFormat
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
-import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
 import java.io.File
 import java.util.Date
 
@@ -31,7 +34,7 @@ class MainActivity : Activity() {
 
     // Onderwerp-venster: wordt bij draaien bewaard en opnieuw getoond
     private var subjectDialog: AlertDialog? = null
-    private var subjectInput: EditText? = null
+    private var subjectInput: EditText? = null  // AutoCompleteTextView is een EditText
 
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
@@ -160,18 +163,61 @@ class MainActivity : Activity() {
             openSettings()
             return
         }
-        val input = EditText(this).apply {
-            setText(prefill ?: settings.currentSubject)
-            hint = getString(R.string.subject_hint)
+        val history = SubjectHistory(this)
+        // Invulveld met suggesties uit eerder gebruikte onderwerpen
+        val input = AutoCompleteTextView(this).apply {
             isSingleLine = true
             imeOptions = EditorInfo.IME_ACTION_GO
+            setText(prefill ?: settings.currentSubject)
+            hint = getString(R.string.subject_hint)
             setTextColor(pal.text)
             setHintTextColor(pal.hint)
+            threshold = 1
+            setAdapter(ArrayAdapter(context, android.R.layout.simple_dropdown_item_1line, history.all()))
             if (prefill == null) selectAll() else setSelection(text.length)
         }
-        val box = FrameLayout(this).apply {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(8), dp(24), 0)
             addView(input)
+        }
+        // Vaak gebruikte onderwerpen als knopjes: tikken = invullen, vasthouden = verwijderen
+        val top = history.top()
+        if (top.isNotEmpty()) {
+            box.addRow(sectionLabel(getString(R.string.frequent_subjects)), top = 16)
+            val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            top.forEach { subject ->
+                chips.addView(TextView(this).apply {
+                    text = subject
+                    textSize = 14f
+                    maxLines = 1
+                    setTextColor(pal.text)
+                    background = brandBackground(pal.card, pal.label, !pal.dark)
+                    setPadding(dp(14), dp(10), dp(14), dp(10))
+                    setOnClickListener {
+                        input.setText(subject)
+                        input.setSelection(subject.length)
+                        input.dismissDropDown()
+                    }
+                    setOnLongClickListener {
+                        history.remove(subject)
+                        chips.removeView(this)
+                        toast(getString(R.string.subject_removed, subject))
+                        true
+                    }
+                }, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { rightMargin = dp(8) })
+            }
+            box.addRow(HorizontalScrollView(this).apply {
+                isHorizontalScrollBarEnabled = false
+                addView(chips)
+            }, top = 8)
+            box.addRow(TextView(this).apply {
+                text = getString(R.string.chips_hint)
+                textSize = 12f
+                setTextColor(pal.muted)
+            }, top = 6)
         }
         val dialog = AlertDialog.Builder(this, R.style.AppDialog)
             .setTitle(R.string.subject_title)
@@ -179,6 +225,7 @@ class MainActivity : Activity() {
             .setView(box)
             .setPositiveButton(R.string.start) { _, _ ->
                 settings.currentSubject = input.text.toString()
+                history.remember(input.text.toString())
                 launchCamera()
             }
             .setNegativeButton(R.string.cancel, null)
